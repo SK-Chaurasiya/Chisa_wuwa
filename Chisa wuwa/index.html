@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#050508" />
+    <meta
+      name="description"
+      content="Archive 006 kinetic character showcase powered by Visual System v6.0 — interactive WebGL, audio-reactive HUD, and dark Japanese interface design."
+    />
+
+    <!-- Open Graph / Social Share Metadata -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="ARCHIVE 006 // Kinetic Character System v6.0"
+    />
+    <meta
+      property="og:description"
+      content="Interactive character archive with audio-reactive WebGL, layered kinetic typography, and element-adaptive shaders."
+    />
+    <meta property="og:image" content="./stage-backdrop.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Kinetic Sigil Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23050508'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23cfa972' stroke-width='2'/%3E%3Crect x='22' y='22' width='20' height='20' fill='none' stroke='%238b5cf6' stroke-width='2' transform='rotate(45 32 32)'/%3E%3C/svg%3E"
+    />
+
+    <title>ARCHIVE 006 // Kinetic Interface — v6.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Non-render-blocking typography for instant First Contentful Paint -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syncopate:wght@700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syncopate:wght@700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+  </head>
+
+  <body class="is-loading" data-element="havoc" data-perf-tier="high">
+    <div
+      class="preloader"
+      id="preloader"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading character archive"
+    >
+      <div class="preloader__backdrop" aria-hidden="true"></div>
+      <div class="preloader__content">
+        <div class="preloader__sigil" aria-hidden="true">
+          <span></span><i></i><b></b>
+        </div>
+        <p class="preloader__eyebrow">KINETIC SHOWCASE // CHARACTER ARCHIVE</p>
+        <p class="preloader__name">
+          <span class="preloader__code" data-bind="codeName">ARCHIVE 006</span
+          ><span class="preloader__kanji" lang="ja" data-bind="kanjiTitle"
+            >零六</span
+          >
+        </p>
+        <div class="preloader__bar" aria-hidden="true">
+          <span id="preloader-progress"></span>
+        </div>
+        <div class="preloader__meta">
+          <span id="preloader-status">INITIALIZING VISUAL SYSTEM</span>
+          <span id="preloader-percent">00%</span>
+        </div>
+        <p class="preloader__sub">
+          <span data-bind="elementUpper">HAVOC</span>
+          <span data-bind="roleLabel">RESONATOR</span> <i>•</i> ARCHIVE
+          <span data-bind="archiveNumber">006</span>
+        </p>
+        <button class="preloader__skip" id="preloader-skip" type="button">
+          SKIP INTRO ↗
+        </button>
+      </div>
+      <div
+        class="preloader__corner preloader__corner--tl"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="preloader__corner preloader__corner--br"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <main class="page-shell" id="page-shell" aria-busy="true">
+      <header class="topline" aria-label="Interface status">
+        <span class="topline__id"
+          >Character archive <span aria-hidden="true">/</span>
+          <span data-bind="archiveNumber">006</span></span
+        >
+
+        <div class="element-switcher-wrap">
+          <div
+            class="element-switcher"
+            id="element-switcher"
+            role="group"
+            aria-label="Element resonance preset"
+          >
+            <button
+              type="button"
+              class="el-chip is-active"
+              data-el="havoc"
+              aria-pressed="true"
+            >
+              HAVOC
+            </button>
+            <button
+              type="button"
+              class="el-chip"
+              data-el="glacio"
+              aria-pressed="false"
+            >
+              GLACIO
+            </button>
+            <button
+              type="button"
+              class="el-chip"
+              data-el="fusion"
+              aria-pressed="false"
+            >
+              FUSION
+            </button>
+            <button
+              type="button"
+              class="el-chip"
+              data-el="electro"
+              aria-pressed="false"
+            >
+              ELECTRO
+            </button>
+            <button
+              type="button"
+              class="el-chip"
+              data-el="aero"
+              aria-pressed="false"
+            >
+              AERO
+            </button>
+            <button
+              type="button"
+              class="el-chip"
+              data-el="spectro"
+              aria-pressed="false"
+            >
+              SPECTRO
+            </button>
+          </div>
+        </div>
+
+        <span class="topline__status"
+          ><span class="status-dot" aria-hidden="true"></span>
+          <span data-bind="statusText">Interface online</span>
+          <span class="topline__ver"
+            >// <span data-bind="systemVersion">v6.0</span></span
+          ></span
+        >
+      </header>
+
+      <div class="stage-perspective" id="stage-perspective">
+        <section
+          class="canvas-container"
+          id="main-canvas"
+          aria-label="Character kinetic showcase"
+        >
+          <div
+            class="cursor-spotlight"
+            id="cursor-spotlight"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="noise-overlay"
+            id="noise-overlay"
+            aria-hidden="true"
+          ></div>
+          <div class="dot-grid" aria-hidden="true"></div>
+          <div class="scanlines" aria-hidden="true"></div>
+          <span class="corner corner--tl" aria-hidden="true"></span>
+          <span class="corner corner--br" aria-hidden="true"></span>
+          <div class="nihility-bg-text" aria-hidden="true">
+            <span data-bind="elementUpper">HAVOC</span>&nbsp; RESONANCE&nbsp;
+            <span data-bind="elementUpper">HAVOC</span>
+          </div>
+          <div
+            class="energy-ring energy-ring--one"
+            id="ring-one"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="energy-ring energy-ring--two"
+            id="ring-two"
+            aria-hidden="true"
+          ></div>
+          <div class="energy-flare" aria-hidden="true"></div>
+
+          <section class="left-panel" aria-labelledby="main-title">
+            <div class="hero-quote-header">
+              <span data-bind="quoteEn"
+                >ARCHIVE 006 // RESONATOR SIGNAL DETECTED</span
+              >
+              <span class="quote-jp" lang="ja" data-bind="quoteJp"
+                >静寂の奥に、新たな共鳴が目覚める。</span
+              >
+            </div>
+
+            <div class="main-title-group">
+              <span class="eyebrow"
+                ><span data-bind="elementUpper">HAVOC</span>
+                <span data-bind="roleLabel">RESONATOR</span>
+                <span class="eyebrow__line"></span> ARCHIVE
+                <span data-bind="archiveNumber">006</span></span
+              >
+              <h1
+                class="main-kanji main-kanji--display"
+                id="main-title"
+                data-bind="codeName"
+              >
+                ARCHIVE 006
+              </h1>
+              <div class="subtitle-row">
+                <span class="japanese-sub" lang="ja"
+                  ><span data-bind="kanjiTitle">零六</span> / CHARACTER
+                  RECORD</span
+                >
+                <span class="numeric-badge"
+                  ><span data-bind="roleLabel">RESONATOR</span> //
+                  <span data-bind="archiveNumber">006</span></span
+                >
+              </div>
+
+              <section
+                class="music-player"
+                id="player-card"
+                aria-label="Music player"
+              >
+                <div class="player-topline">
+                  <span class="player-kicker"
+                    >Now playing // abyssal frequency</span
+                  >
+                  <div class="player-telemetry">
+                    <div
+                      class="eq-visualizer"
+                      id="eq-visualizer"
+                      aria-hidden="true"
+                    >
+                      <span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                    <span
+                      class="reactive-pill"
+                      id="reactive-pill"
+                      aria-hidden="true"
+                      >DSP IDLE</span
+                    >
+                  </div>
+                </div>
+
+                <audio
+                  id="audio-element"
+                  preload="metadata"
+                  crossorigin="anonymous"
+                ></audio>
+
+                <div class="player-info">
+                  <span
+                    class="track-title"
+                    id="track-name"
+                    data-bind="trackTitle"
+                    >Abyssal Frequency — Archive 006</span
+                  >
+                  <span
+                    class="time-display"
+                    id="time-track"
+                    aria-label="Current time and duration"
+                    >0:00 / 0:00</span
+                  >
+                </div>
+
+                <div class="progress-wrap">
+                  <label class="progress-labels" for="progress-range"
+                    ><span>TRACK POSITION</span
+                    ><span id="progress-percent">0%</span></label
+                  >
+                  <input
+                    type="range"
+                    class="progress-range"
+                    id="progress-range"
+                    min="0"
+                    max="1000"
+                    step="1"
+                    value="0"
+                    aria-label="Seek through track"
+                    aria-valuetext="0 percent played"
+                  />
+                </div>
+
+                <div class="player-controls">
+                  <div class="transport-group">
+                    <button
+                      class="play-btn"
+                      id="play-trigger"
+                      type="button"
+                      aria-pressed="false"
+                      aria-label="Play music"
+                    >
+                      <span class="play-icon" aria-hidden="true"></span
+                      ><span id="play-label">Play</span>
+                    </button>
+                    <button
+                      class="skip-btn"
+                      id="skip-back"
+                      type="button"
+                      aria-label="Rewind 5 seconds"
+                      title="Rewind 5s (-5s)"
+                    >
+                      -5s
+                    </button>
+                    <button
+                      class="skip-btn"
+                      id="skip-fwd"
+                      type="button"
+                      aria-label="Forward 5 seconds"
+                      title="Forward 5s (+5s)"
+                    >
+                      +5s
+                    </button>
+                  </div>
+
+                  <div class="volume-container">
+                    <button
+                      class="mute-btn"
+                      id="mute-trigger"
+                      type="button"
+                      aria-pressed="false"
+                      aria-label="Mute audio"
+                    >
+                      VOL
+                    </button>
+                    <input
+                      type="range"
+                      class="volume-slider"
+                      id="vol-slider"
+                      min="0"
+                      max="1"
+                      step="0.05"
+                      value="0.5"
+                      aria-label="Volume"
+                    />
+                  </div>
+                </div>
+
+                <p
+                  class="audio-note"
+                  id="audio-note"
+                  role="status"
+                  aria-live="polite"
+                >
+                  Press play or Space to start audio.
+                </p>
+              </section>
+            </div>
+
+            <footer class="left-footer">
+              <p class="game-meta">
+                <span data-bind="footerMode">HAVOC MODE</span><br /><span
+                  data-bind="footerStatus"
+                  >RESONANCE: ACTIVE</span
+                >
+              </p>
+              <span class="tag-pill" data-bind="footerPill">VOID SIGNAL</span>
+            </footer>
+          </section>
+
+          <section class="center-panel" aria-label="Animated character artwork">
+            <div class="art-window" aria-hidden="true">
+              <span class="large-bg-kanji" lang="ja" data-bind="kanjiWatermark"
+                >六</span
+              >
+              <canvas id="webgl-scene" aria-hidden="true"></canvas>
+              <div class="tech-overlay">
+                <span>RESONANCE: ACTIVE</span>
+                <span
+                  >CLASS: <span data-bind="elementUpper">HAVOC</span> //
+                  <span data-bind="codeName">ARCHIVE 006</span></span
+                >
+                <div class="live-pulse-bar" id="pulse-bar"></div>
+              </div>
+              <div class="asset-fallback-reticle" aria-hidden="true">
+                <span class="asset-fallback-reticle__ring"></span>
+                <span class="asset-fallback-reticle__code"
+                  >FIG. <span data-bind="archiveNumber">006</span> //
+                  STANDBY</span
+                >
+                <span class="asset-fallback-reticle__hint"
+                  >Drop character render into
+                  <code>assets.renderSrc</code></span
+                >
+              </div>
+            </div>
+            <div class="character-root" id="character-layer">
+              <img
+                src="./character-render.png"
+                alt="Archive 006 character kinetic portrait"
+                class="character-img"
+                id="character-img"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+            <span class="character-caption"
+              >FIG. <span data-bind="archiveNumber">006</span>
+              <span aria-hidden="true">/</span>
+              <span data-bind="captionLabel">HAVOC KINETIC PORTRAIT</span></span
+            >
+          </section>
+
+          <aside class="right-panel" aria-label="Character identity">
+            <span class="pill-box"
+              >ARCHIVE <span data-bind="archiveNumber">006</span></span
+            >
+            <div class="vertical-text-wrap">
+              <span class="v-kanji-title" lang="ja" data-bind="kanjiTitle"
+                >零六</span
+              >
+              <span class="v-latin-sub" data-bind="codeName">ARCHIVE 006</span>
+              <span class="diamond" aria-hidden="true">✦</span>
+              <span class="v-latin-sub" data-bind="elementUpper">HAVOC</span>
+            </div>
+            <div class="panel-footer-stamp">
+              <span class="stamp-dash" aria-hidden="true">—</span>
+              <p class="micro-japanese" lang="ja" data-bind="stampJp">
+                システム起動完了
+              </p>
+            </div>
+          </aside>
+
+          <div
+            class="hud-crosshair hud-crosshair--left"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="hud-crosshair hud-crosshair--right"
+            aria-hidden="true"
+          ></div>
+          <div class="signal-readout" aria-hidden="true">
+            <span>SYNC</span><b></b><span data-bind="syncValue">99.4</span>
+          </div>
+          <canvas id="petals-canvas" aria-hidden="true"></canvas>
+          <button
+            class="motion-toggle"
+            id="motion-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Pause ambient animations"
+          >
+            <span class="motion-toggle__icon" aria-hidden="true">Ⅱ</span
+            ><span id="motion-label">Pause motion</span>
+          </button>
+        </section>
+      </div>
+
+      <noscript>
+        <p class="noscript-note">
+          JavaScript is disabled. The character layout remains available, but
+          animated effects and audio controls require JavaScript.
+        </p>
+      </noscript>
+    </main>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

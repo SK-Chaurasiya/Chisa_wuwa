@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="obsidian" cx="35%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#26183b"/>
+      <stop offset="55%" stop-color="#0d0b14"/>
+      <stop offset="100%" stop-color="#060609"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.45)"/>
+      <stop offset="45%" stop-color="#cfa972"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3e8ff"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#cfa972"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#obsidian)" stroke="url(#rim)" stroke-width="1.6"/>
+  <path d="M11 18V11H18" fill="none" stroke="#cfa972" stroke-width="1.6" stroke-linecap="square"/>
+  <path d="M53 46V53H46" fill="none" stroke="#cbb2ff" stroke-width="1.6" stroke-linecap="square"/>
+
+  <circle cx="32" cy="32" r="19.5" fill="none" stroke="url(#rim)" stroke-width="1.4" opacity="0.9"/>
+  <circle cx="32" cy="32" r="14.5" fill="none" stroke="rgba(207,169,114,0.45)" stroke-width="1" stroke-dasharray="2.5 3"/>
+  <rect x="21.5" y="21.5" width="21" height="21" fill="none" stroke="#cbb2ff" stroke-width="1.3" transform="rotate(45 32 32)"/>
+
+  <path d="M32 18.5L35.3 28.7L45.5 32L35.3 35.3L32 45.5L28.7 35.3L18.5 32L28.7 28.7Z" fill="url(#core)"/>
+  <circle cx="32" cy="32" r="2.4" fill="#07070b"/>
+  <circle cx="32" cy="12.5" r="2" fill="#cfa972"/>
+  <circle cx="45.8" cy="45.8" r="2" fill="#cbb2ff"/>
+</svg>
